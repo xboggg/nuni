@@ -87,7 +87,7 @@ const Navigation = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
@@ -139,7 +139,7 @@ const Navigation = () => {
             </div>
 
             {/* Language Switcher, Theme Toggle & CTA Button */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3">
               <LanguageSwitcher />
               <ThemeToggle />
               <Link
@@ -166,7 +166,7 @@ const Navigation = () => {
             <motion.button
               onClick={handleMenuToggle}
               whileTap={{ scale: 0.9 }}
-              className={`md:hidden p-2 rounded-lg transition-colors ${
+              className={`lg:hidden p-2 rounded-lg transition-colors ${
                 isScrolled ? "text-foreground hover:bg-muted" : "text-white"
               }`}
               style={{ textShadow: isScrolled ? 'none' : '1px 1px 3px rgba(0,0,0,0.5)' }}
@@ -192,7 +192,7 @@ const Navigation = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              className="fixed inset-0 bg-black/50 z-40 lg:hidden"
               onClick={() => { setIsMobileMenuOpen(false); setIsNetworkOpen(false); }}
             />
             
@@ -202,7 +202,7 @@ const Navigation = () => {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="fixed inset-y-0 right-0 w-[85%] max-w-sm z-50 bg-card shadow-2xl md:hidden flex flex-col"
+              className="fixed inset-y-0 right-0 w-[85%] max-w-sm z-50 bg-card shadow-2xl lg:hidden flex flex-col"
             >
               {/* Menu Header */}
               <div className="flex items-center justify-between p-5 border-b border-border flex-shrink-0">
