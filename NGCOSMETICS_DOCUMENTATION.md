@@ -7,7 +7,7 @@ Stack: React + Vite + TypeScript (frontend), PHP + MySQL (admin API/backend)
 
 - Host: Contabo server **38.242.195.0** (root access via SSH)
 - Web root: `/var/www/ngcosmetics.com.gh/`
-- Admin API (PHP): `/var/www/ngcosmetics.com.gh/admin-api/`
+- Admin API (PHP): `/var/www/ngcosmetics.com.gh/admin-api/` — tracked reference mirror in this repo at `server/admin-api/` (see "Server-side PHP changes" below; not built/deployed by CI, sync manually with `scripts/sync-admin-api.sh`)
 - Uploaded media: `/var/www/ngcosmetics.com.gh/uploads/` (random hashed filenames, see Upload pipeline below)
 - Old static media (pre-admin-panel era, still referenced by filename in a few places): `/var/www/ngcosmetics.com.gh/media/`
 - Nginx config: `/etc/nginx/sites-enabled/ngcosmetics.com.gh` — has a bot/crawler map that serves pre-rendered OG content to social crawlers (Facebook, Twitter, WhatsApp, Telegram, etc.) and the SPA to everyone else.
@@ -19,7 +19,19 @@ GitHub Actions (`.github/workflows/*.yml`): on every push to `main`, builds with
 
 Deploy status: `gh run list --limit 5` from the repo, or check the Actions tab on GitHub.
 
-Repo: `xboggg/nuni` on GitHub.
+Repo: `xboggg/nuni` on GitHub. **This repo is public** — never commit real secrets (DB passwords, API keys) into it.
+
+### Server-side PHP changes (Dec 2026)
+
+Unlike the frontend, editing a file under `admin-api/*.php` on the server takes effect **immediately** — there's no build/deploy step, no git history, and until Dec 2026 no backup at all if something went wrong.
+
+As of Dec 2026, `server/admin-api/` in this repo (see below) is a **tracked reference mirror** of that live folder, kept in sync manually with `scripts/sync-admin-api.sh`. The three-stage rule for this folder specifically is:
+
+1. **Edit on the server** via SSH (`ssh root@38.242.195.0`) — back up the file first (e.g. `cp gallery.php gallery.php.bak-$(date +%Y%m%d-%H%M%S)`), test the change (`php -l` for syntax, then a real request), this is still the only place the change actually takes effect.
+2. **Sync down to the repo**: run `./scripts/sync-admin-api.sh` from the repo root. It pulls the whole `admin-api/` folder over SCP, redacts `config.php`'s `DB_PASS` (since the repo is public), scans for anything else that looks like a secret, and prints a diff — it does **not** commit or push automatically.
+3. **Review and push**: `git diff -- server/admin-api`, then `git add server/admin-api && git commit -m "..." && git push`.
+
+This mirror is reference/history only — it is never built or deployed. Editing a file inside `server/admin-api/` in this repo does nothing to the live site on its own.
 
 ## Admin panel
 
@@ -64,12 +76,24 @@ Videos go through `handle_video_upload()` — validated by MIME type (mp4/mov/we
 
 Each content type typically has: `GET` (public reads active rows only; admin reads all including inactive), `POST`/`PUT` with `Authorization: Bearer <token>` for admin writes. Auth session tokens live in `admin_sessions`, checked via `auth.php`.
 
+**Gallery ordering (Dec 2026):** `gallery_images.sort_order` controls display order (`GET` is `ORDER BY sort_order ASC, id DESC`). Manually dragging photos in `GalleryManager.tsx` renormalizes every photo's `sort_order` to its own 0-based index (`PUT { reorder: [id, ...] }`). On upload (`POST`), a new photo's `sort_order` is set **below the current minimum** (`MIN(sort_order) - 1`, not `MAX(sort_order) + 1` as it originally was) so newly uploaded photos appear first instead of last. `sort_order` is a signed `int` column, so it can go negative — that's expected and harmless.
+
 ## Hero section (`src/components/HeroCarousel.tsx`)
 
 - Background images come from the admin-managed `hero_slides` table via `apiGet("hero")`, with a bundled local fallback (`src/assets/*.jpg`) if the API is unreachable.
 - Hero **text** (badge, headline, subheadline) is hardcoded in `src/lib/i18n.ts` under `hero: { ... }` for each language — **not** admin-managed.
 - As of Nov 2026: hero reads "Natural Grace" / "A New Definition of Beauty" / "Rooted in nature, defined by grace, created for confidence." — matches the client's rebrand poster. Two dove graphics (`src/assets/doves/dove-left.png`, `dove-right.png`, cropped + background-removed from that same poster) flank the badge, with a gentle float animation. Visible at all screen sizes (small on mobile, larger on desktop).
 - `FallingLeaves.tsx` renders a sparse, slow, low-opacity leaf-drift overlay — deliberately kept subtle (8 leaves, no sway/rotation) so it doesn't compete with the carousel, doves, and text animations already running in the hero. If asked to adjust hero motion again, this is the first place to look — the hero already has several animated layers (carousel crossfade + "breathing" zoom, falling leaves, dove float, staggered text fade-ins) and adding more on top risks feeling busy.
+
+### Christmas 2026 seasonal dressing
+
+`HeroCarousel.tsx` has a single toggle, `XMAS_MODE` (top of the file) — set it to `false` after the holidays to cleanly remove both of the following without touching anything else:
+- A red "🎄 Christmas Gift Sets are here" banner strip just under the nav, linking to WhatsApp (`getWhatsAppLink`).
+- `FallingSnow.tsx` (new, same technique as `FallingLeaves.tsx`) swapped in for the falling-leaves overlay on desktop.
+
+A new homepage section, `ChristmasGiftSection.tsx`, sits directly after the hero (before `About`) — a scrollable film-strip of all 17 client-supplied gift-box unboxing clips that opens into a full lightbox (same pattern as `VideoCarousel.tsx`), with a WhatsApp order CTA. Clips live at `src/assets/videos/christmas/xmas-gift-01.mp4` … `-17.mp4` (compressed from ~44MB raw WhatsApp footage to ~29MB total via `ffmpeg -vf scale=480:-2 -crf 28`). Raw/unprocessed client media (photos + originals) is kept at `client-media/` in the repo root, **gitignored** — not deployed, just a local staging area before processing assets into `src/assets/`.
+
+This section is not behind `XMAS_MODE` — if it needs to come down after the season, remove the `<ChristmasGiftSection />` line from `src/pages/Index.tsx` directly.
 
 ## Homepage Content system (Nov 2026)
 
