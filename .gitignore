@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Raw client-supplied media (not for build/git; pick and optimize into public/ when ready)
+client-media/

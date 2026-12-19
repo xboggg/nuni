@@ -3,6 +3,7 @@ import LoadingScreen from "@/components/LoadingScreen";
 import Navigation from "@/components/Navigation";
 import SEO from "@/components/SEO";
 import HeroCarousel from "@/components/HeroCarousel";
+import ChristmasGiftSection from "@/components/ChristmasGiftSection";
 import About from "@/components/About";
 import Products from "@/components/Products";
 import VideoCarousel from "@/components/VideoCarousel";
@@ -50,6 +51,7 @@ const Index = () => {
         <PageTransition>
           <main>
             <HeroCarousel />
+            <ChristmasGiftSection />
             <About />
             <Products />
             <VideoCarousel />

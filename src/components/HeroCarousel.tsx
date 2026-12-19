@@ -3,9 +3,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Leaf, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import FallingLeaves from "./FallingLeaves";
+import FallingSnow from "./FallingSnow";
 import { useLanguage } from "@/lib/i18n";
 import { apiGet } from "@/lib/adminApi";
 import { useHomepageContent } from "@/hooks/useHomepageContent";
+import { getWhatsAppLink } from "@/data/products";
+
+// Seasonal toggle - set to false after the holidays to remove the snow
+// overlay and gift-set banner without touching the rest of the hero.
+const XMAS_MODE = true;
+const XMAS_BANNER_MESSAGE = "Hi! I'd like to order a Christmas Gift Set.";
 
 // Fallback images shown only if the live API is unreachable, so the hero
 // section is never blank for a real visitor.
@@ -134,10 +141,25 @@ const HeroCarousel = () => {
         }}
       />
 
-      {/* Falling Leaves Overlay - desktop only, kept off mobile to reduce clutter */}
+      {/* Falling Leaves / Snow Overlay - desktop only, kept off mobile to reduce clutter */}
       <div className="hidden md:block">
-        <FallingLeaves />
+        {XMAS_MODE ? <FallingSnow /> : <FallingLeaves />}
       </div>
+
+      {/* Seasonal Gift Set banner */}
+      {XMAS_MODE && (
+        <div className="absolute top-16 md:top-20 left-0 right-0 z-20 bg-gradient-to-r from-red-700 via-rose-600 to-red-700 text-white text-center py-2 px-4 text-xs sm:text-sm font-medium shadow-md">
+          🎄 Christmas Gift Sets are here — beautifully wrapped, ready to order.{" "}
+          <a
+            href={getWhatsAppLink(XMAS_BANNER_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline font-semibold whitespace-nowrap"
+          >
+            Order on WhatsApp
+          </a>
+        </div>
+      )}
 
       {/* Background Images with Breathing Effect */}
       <AnimatePresence mode="sync">
