@@ -99,7 +99,7 @@ This section is not behind `XMAS_MODE` — if it needs to come down after the se
 
 **Kumawood stars** (added 25 Dec 2026): `src/components/ChristmasStars.tsx`, videos of Mercy Asiedu and Michael Afranie receiving gift packages. No end date; to remove, delete the `<ChristmasStars />` line from `src/pages/Index.tsx`.
 
-**Hiring page** (added 25 Dec 2026): `/careers` (`src/pages/CareersPage.tsx`), linked from the footer. When the job is filled, remove the footer link in `Footer.tsx` and the route in `App.tsx`.
+**Hiring page** (added 25 Dec 2026): `/careers` (`src/pages/CareersPage.tsx`), linked from the footer. When the job is filled, remove the footer link in `Footer.tsx` and the route in `App.tsx`, and the `/careers` entry in `server/og-server.php`. Share picture: `public/og-careers.jpg` (if it changes, use a new file name, because images are cached for a year). `og-server.php` is not deployed by GitHub Actions: copy it to `/var/www/ngcosmetics.com.gh/og-server.php` by hand.
 
 ## Homepage Content system (Nov 2026)
 

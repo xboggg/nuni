@@ -89,16 +89,48 @@ $routes = [
         "description" => "Read NG Cosmetics' terms of service including orders, payments, shipping, returns, and product use policies.",
         "image" => "/og-terms-of-service.jpg",
     ],
-    // /export is currently a single "Coming Soon" page in the React app
-    // (src/pages/export/ExportComingSoon.tsx handles /export and /export/*).
-    // Do NOT reintroduce per-sub-page export routes here unless that page
-    // is rebuilt — this previously described a full export site that no
-    // longer exists, which is exactly the kind of drift this file is
-    // prone to. Keep this route table matched to the live app.
+    // The Export micro-site is a real, live set of pages under /export
+    // (src/pages/export/*.tsx, each with its own <SEO> component). Keep
+    // this table matched to those pages — do not invent copy here.
     "/export" => [
-        "title" => "Kofi Ideas Import & Export - Coming Soon | NG Cosmetics",
-        "description" => "Our export division is moving to a dedicated website. We'll be back bigger and better very soon. Reach us directly for export inquiries.",
-        "image" => "/media/kofi-export-og.jpg",
+        "title" => "Kofiideas Export - Premium Ghanaian Raw Materials",
+        "description" => "Premium Ghanaian raw materials for export: shea butter, cocoa powder, and African black soap. Reliable sourcing, quality assurance, and worldwide shipping.",
+        "image" => "/og-export.jpg",
+    ],
+    "/export/products" => [
+        "title" => "Export Products - Shea Butter, Cocoa, Black Soap | Kofiideas",
+        "description" => "View our full range of export products: raw shea butter, cocoa powder, and African black soap. Premium quality from Ghana with worldwide shipping.",
+        "image" => "/og-export.jpg",
+    ],
+    "/export/shea-butter" => [
+        "title" => "Raw Shea Butter Export | Kofiideas Export",
+        "description" => "Premium unrefined shea butter from Northern Ghana. Cold-pressed, Grade A quality, rich in vitamins A & E. Available in bulk for export.",
+        "image" => "/og-export.jpg",
+    ],
+    "/export/cocoa" => [
+        "title" => "Raw Cocoa Powder Export | Kofiideas Export",
+        "description" => "High-quality Ghanaian cocoa powder from the Ashanti Region. Natural, alkalized, and Dutch-processed varieties available for export.",
+        "image" => "/og-export.jpg",
+    ],
+    "/export/black-soap" => [
+        "title" => "African Black Soap Export | Kofiideas Export",
+        "description" => "Traditional handcrafted African black soap made with plantain ash, cocoa pod, and palm kernel oil. 100% natural, available for export in bulk.",
+        "image" => "/og-export.jpg",
+    ],
+    "/export/process" => [
+        "title" => "Export Process - How We Work | Kofiideas Export",
+        "description" => "Learn about our export process from inquiry to delivery. We handle sourcing, quality control, packaging, documentation, and shipping for Ghanaian raw materials.",
+        "image" => "/og-export.jpg",
+    ],
+    "/export/contact" => [
+        "title" => "Contact Us - Export Inquiry | Kofiideas Export",
+        "description" => "Get in touch for export inquiries, pricing, and orders. Contact Kofiideas Import & Export for premium Ghanaian raw materials.",
+        "image" => "/og-export.jpg",
+    ],
+    "/careers" => [
+        "title" => "We're Hiring - Warehouse Worker, Accra | NG Cosmetics",
+        "description" => "NG Cosmetics is hiring a warehouse worker in Accra. Accommodation is provided. Call or WhatsApp us to apply.",
+        "image" => "/og-careers.jpg",
     ],
     "/home-decor" => [
         "title" => "Kofi Ideas Home Decor - Turning Houses Into Beautiful Homes",

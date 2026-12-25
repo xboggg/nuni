@@ -14,8 +14,9 @@ const APPLY_MESSAGE = encodeURIComponent("Hello! I'm interested in the Warehouse
 const CareersPage = () => (
   <>
     <SEO
-      title="We're Hiring"
+      title="We're Hiring - Warehouse Worker, Accra"
       description="NG Cosmetics is hiring a warehouse worker in Accra. Accommodation is provided. Call or WhatsApp us to apply."
+      image="/og-careers.jpg"
       url="/careers"
     />
     <Navigation />
