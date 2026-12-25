@@ -1,4 +1,4 @@
-import { Home, MessageCircle, Phone } from "lucide-react";
+import { Home, MapPin, MessageCircle, Phone } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -15,7 +15,7 @@ const CareersPage = () => (
   <>
     <SEO
       title="We're Hiring"
-      description="NG Cosmetics is hiring a warehouse worker. Accommodation is provided. Call or WhatsApp us to apply."
+      description="NG Cosmetics is hiring a warehouse worker in Accra. Accommodation is provided. Call or WhatsApp us to apply."
       url="/careers"
     />
     <Navigation />
@@ -24,7 +24,10 @@ const CareersPage = () => (
         <div className="max-w-2xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 text-center">We're hiring</h1>
           <div className="bg-card border border-border rounded-3xl p-6 sm:p-10 shadow-soft">
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground mb-4">Warehouse Worker</h2>
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground mb-2">Warehouse Worker</h2>
+            <p className="flex items-center gap-1.5 text-foreground font-medium mb-4">
+              <MapPin size={18} className="text-primary shrink-0" /> Accra
+            </p>
             <p className="text-lg text-muted-foreground leading-relaxed mb-5">
               We are looking for a hardworking, honest and dedicated person to join our warehouse team.
             </p>
