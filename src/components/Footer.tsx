@@ -41,6 +41,7 @@ const Footer = () => {
       { name: t.footer.partners, href: "/partners", isRoute: true },
       { name: t.footer.export, href: "/export", isRoute: true },
       { name: t.footer.homeDecor, href: "/home-decor", isRoute: true },
+      { name: "We're hiring", href: "/careers", isRoute: true },
     ],
     support: [
       { name: t.footer.contact, href: "/contact", isRoute: true },

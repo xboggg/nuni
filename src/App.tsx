@@ -18,6 +18,7 @@ import TestimonialsPage from "./pages/TestimonialsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TermsOfServicePage from "./pages/TermsOfServicePage";
 import CommunityImpactPage from "./pages/CommunityImpactPage";
+import CareersPage from "./pages/CareersPage";
 import ScrollToTop from "@/components/ScrollToTop";
 import PromoBar from "@/components/PromoBar";
 import NewPackagingToast from "@/components/NewPackagingToast";
@@ -79,6 +80,7 @@ const AnimatedRoutes = () => {
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           <Route path="/community" element={<CommunityImpactPage />} />
+          <Route path="/careers" element={<CareersPage />} />
 
           {/* Export Section */}
           <Route path="/export" element={<ExportHome />} />

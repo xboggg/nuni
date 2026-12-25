@@ -95,6 +95,12 @@ A new homepage section, `ChristmasGiftSection.tsx`, sits directly after the hero
 
 This section is not behind `XMAS_MODE` — if it needs to come down after the season, remove the `<ChristmasGiftSection />` line from `src/pages/Index.tsx` directly.
 
+**Christmas Bundles + Kumasi Mega Promo** (added 25 Dec 2026): `src/components/ChristmasBundles.tsx`, directly under the hero. Prices, contents, gifts and WhatsApp messages are in the arrays at the top of the file. Photos are in `src/assets/bundles/` (`-thumb.jpg` for the rows, the full file for the pop-up). Gift photos were cropped from the client's flyer and are low resolution; replace them if the client sends originals. Both offers hide themselves after 31 Dec 2026 (`src/lib/christmasPromo.ts`).
+
+**Kumawood stars** (added 25 Dec 2026): `src/components/ChristmasStars.tsx`, videos of Mercy Asiedu and Michael Afranie receiving gift packages. No end date; to remove, delete the `<ChristmasStars />` line from `src/pages/Index.tsx`.
+
+**Hiring page** (added 25 Dec 2026): `/careers` (`src/pages/CareersPage.tsx`), linked from the footer. When the job is filled, remove the footer link in `Footer.tsx` and the route in `App.tsx`.
+
 ## Homepage Content system (Nov 2026)
 
 Seven homepage sections that used to be hardcoded in `src/lib/i18n.ts` are now admin-editable, in all 3 languages (EN/FR/Twi) — this is the one place on the site where admin content isn't English-only.
